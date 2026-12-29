@@ -138,3 +138,5 @@
 [  259s] sprawdzone 1260 z 1602 trafienia 113 bledy 0
 [  271s] sprawdzone 1320 z 1602 trafienia 113 bledy 0
 [  281s] sprawdzone 1380 z 1602 trafienia 113 bledy 0
+[  291s] TRAFIENIE 17537338
+[  291s] sprawdzone 1440 z 1602 trafienia 114 bledy 0
