@@ -96,3 +96,4 @@
 [  206s] sprawdzone 960 z 1602 trafienia 76 bledy 0
 [  217s] sprawdzone 1020 z 1602 trafienia 76 bledy 0
 [  227s] sprawdzone 1080 z 1602 trafienia 76 bledy 0
+[  237s] sprawdzone 1140 z 1602 trafienia 76 bledy 0
