@@ -444,3 +444,8 @@
 [ 1011s] 17489613 koniec, skanow: 44
 [ 1013s] 17536785 tytul: Jednostka - Szukaj w Archiwach
 [ 1025s] 17536785 koniec, skanow: 218
+[ 1026s] 17536780 tytul: Jednostka - Szukaj w Archiwach
+[ 1027s] 17536780 OK 1 48 kB
+[ 1038s] 17536780 OK 2 2249 kB
+[ 1048s] 17536780 OK 3 2174 kB
+[ 1056s] 17536780 OK 4 1938 kB
