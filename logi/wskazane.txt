@@ -103,3 +103,8 @@
 [  817s] 17489611 OK 47 1392 kB
 [  818s] 17489611 OK 48 141 kB
 [  820s] 17489611 koniec, skanow: 48
+[  822s] 17536785 tytul: Jednostka - Szukaj w Archiwach
+[  823s] 17536785 OK 1 145 kB
+[  827s] 17536785 OK 2 1462 kB
+[  828s] 17536785 OK 3 145 kB
+[  835s] 17536785 OK 4 1776 kB
