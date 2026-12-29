@@ -75,3 +75,4 @@
 [   64s] sprawdzone 360 z 1602 trafienia 65 bledy 0
 [   75s] sprawdzone 420 z 1602 trafienia 65 bledy 0
 [   87s] sprawdzone 480 z 1602 trafienia 65 bledy 0
+[   99s] sprawdzone 540 z 1602 trafienia 65 bledy 0
