@@ -51,3 +51,8 @@
 [  383s] 17489610 48 blad ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))
 [  390s] 17489610 OK 48 141 kB
 [  393s] 17489610 koniec, skanow: 48
+[  394s] 17489611 tytul: Jednostka - Szukaj w Archiwach
+[  397s] 17489611 OK 1 273 kB
+[  404s] 17489611 OK 2 1858 kB
+[  406s] 17489611 OK 3 246 kB
+[  416s] 17489611 OK 4 2067 kB
