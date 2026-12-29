@@ -14,3 +14,6 @@
 [   39s] D_Wladyslaw 52/52
 [   44s] B_Konczyk_Fr 22/22
 [   47s] S_Konczyk_Fr 18/18
+[   51s] B_07mz_Bando 50/141
+[   54s] B_07mz_Bando 100/141
+[   56s] B_07mz_Bando 141/141
