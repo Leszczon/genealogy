@@ -442,3 +442,4 @@
 [ 1007s] 17489613 OK 43 1403 kB
 [ 1008s] 17489613 OK 44 141 kB
 [ 1011s] 17489613 koniec, skanow: 44
+[ 1013s] 17536785 tytul: Jednostka - Szukaj w Archiwach
