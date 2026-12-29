@@ -97,3 +97,11 @@
 [  217s] sprawdzone 1020 z 1602 trafienia 76 bledy 0
 [  227s] sprawdzone 1080 z 1602 trafienia 76 bledy 0
 [  237s] sprawdzone 1140 z 1602 trafienia 76 bledy 0
+[  247s] TRAFIENIE 17537092
+[  248s] TRAFIENIE 17537093
+[  248s] TRAFIENIE 17537094
+[  248s] TRAFIENIE 17537095
+[  248s] TRAFIENIE 17537096
+[  248s] TRAFIENIE 17537097
+[  248s] TRAFIENIE 17537098
+[  248s] sprawdzone 1200 z 1602 trafienia 83 bledy 0
