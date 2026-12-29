@@ -1,0 +1,51 @@
+name: Szukaj w Genetece
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  szukaj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - run: |
+          cat > g.py <<'PY'
+          import os, time, requests
+          BASE = "https://geneteka.genealodzy.pl/"
+          WOJ = ["10pl", "07mz", "71wa", "03lb", "14wm"]
+          # (rodzaj: S=sluby, B=urodzenia, D=zgony; nazwisko; drugie nazwisko)
+          Q = [("S","Leszczyński","Kończyk"), ("B","Leszczyński","Kończyk"),
+               ("D","Leszczyński","Kończyk"), ("S","Bando","Wittig"),
+               ("B","Bando","Wittig"), ("S","Leszczyński","Bando"),
+               ("B","Bando",""), ("S","Bando",""), ("B","Wittig","")]
+          os.makedirs("wyniki", exist_ok=True)
+          s = requests.Session()
+          s.headers["User-Agent"] = "Mozilla/5.0"
+          for bdm, a, b in Q:
+              for w in WOJ:
+                  p = {"op":"gt","lang":"pol","bdm":bdm,"w":w,"rid":"B",
+                       "search_lastname":a,"search_name":"",
+                       "search_lastname2":b,"search_name2":"",
+                       "from_date":"","to_date":""}
+                  name = f"wyniki/{bdm}_{w}_{a}_{b}"
+                  try:
+                      page = s.get(BASE + "index.php", params=p, timeout=60)
+                      api = dict(p, draw=1, start=0, length=500,
+                                 sEcho=1, iDisplayStart=0, iDisplayLength=500)
+                      r = s.get(BASE + "api/getAct.php", params=api, timeout=60,
+                                headers={"X-Requested-With":"XMLHttpRequest",
+                                         "Referer":page.url})
+                      open(name + ".json", "w", encoding="utf-8").write(r.text)
+                      print(name, r.status_code, len(r.text))
+                      if not r.text.lstrip().startswith("{"):
+                          open(name + ".html", "w", encoding="utf-8").write(page.text)
+                  except Exception as e:
+                      print(name, e)
+                  time.sleep(3)
+          PY
+          python g.py
+      - run: |
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add wyniki && git commit -m wyniki && git push
