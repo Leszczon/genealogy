@@ -66,3 +66,10 @@
 [   34s] sprawdzone 180 z 1602 trafienia 59 bledy 0
 [   45s] sprawdzone 240 z 1602 trafienia 59 bledy 0
 [   55s] sprawdzone 300 z 1602 trafienia 59 bledy 0
+[   62s] TRAFIENIE 17536242
+[   63s] TRAFIENIE 17536243
+[   63s] TRAFIENIE 17536244
+[   63s] TRAFIENIE 17536245
+[   63s] TRAFIENIE 17536246
+[   63s] TRAFIENIE 17536247
+[   64s] sprawdzone 360 z 1602 trafienia 65 bledy 0
