@@ -1,0 +1,124 @@
+name: Krok 5 - znajdz ksiegi
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  jednostki:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests beautifulsoup4
+      - run: |
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          cat > /tmp/k.py <<'PY'
+          import os, sys, json, time, subprocess, requests
+          from urllib.parse import urljoin
+          from bs4 import BeautifulSoup
+
+          MODE = sys.argv[1]
+          LOG = f"logi/{MODE}.txt"
+          START = time.time()
+          LIMIT = 75 * 60                         # po tym czasie konczymy sami
+          s = requests.Session()
+          s.headers["User-Agent"] = "Mozilla/5.0"
+          os.makedirs("logi", exist_ok=True)
+          os.makedirs("wyniki", exist_ok=True)
+
+          def log(*a):
+              line = f"[{int(time.time()-START):5}s] " + " ".join(map(str, a))
+              print(line, flush=True)
+              open(LOG, "a", encoding="utf-8").write(line + "\n")
+
+          def git(*a):
+              r = subprocess.run(["git", *a], capture_output=True, text=True, timeout=180)
+              if r.returncode:
+                  print("git", a, r.stdout, r.stderr, flush=True)
+              return r.returncode == 0
+
+          def save(*paths):
+              git("add", LOG, *[p for p in paths if os.path.exists(p)])
+              git("commit", "-q", "-m", MODE)
+              for n in range(5):
+                  if git("pull", "-q", "--rebase", "--autostash") and git("push", "-q"):
+                      return
+                  time.sleep(5)
+              log("UWAGA: nie udalo sie wyslac do repozytorium")
+
+          def late():
+              return time.time() - START > LIMIT
+
+          import re, threading
+          from concurrent.futures import ThreadPoolExecutor
+          BASE = "https://www.szukajwarchiwach.gov.pl"
+          WZOR = re.compile(r"Zambrow|Zambrów|Kołak|Ewangelicko\W+Augsburskiej w Białymstoku", re.I)
+          local = threading.local()
+
+          def tekst(unit):
+              if not hasattr(local, "s"):
+                  local.s = requests.Session()
+                  local.s.headers["User-Agent"] = "Mozilla/5.0"
+              for n in range(4):
+                  if late():
+                      break
+                  try:
+                      r = local.s.get(f"{BASE}/jednostka/-/jednostka/{unit}", timeout=30)
+                      if r.status_code == 404:
+                          return unit, ""
+                      soup = BeautifulSoup(r.content, "html.parser")
+                      for x in soup(["script", "style", "nav", "header", "footer"]):
+                          x.decompose()
+                      t = " ".join(soup.get_text(" ").split())
+                      if r.status_code == 200 and "temporarily unavailable" not in t:
+                          return unit, t
+                  except Exception:
+                      pass
+                  time.sleep(4)
+              return unit, None
+
+          def zapisz(unit, t):
+              i = WZOR.search(t).start()
+              with open("wyniki/jednostki.jsonl", "a", encoding="utf-8") as f:
+                  f.write(json.dumps({"id": unit, "tekst": t[max(0, i-600):i+1400]}, ensure_ascii=False) + "\n")
+
+          log("start", MODE)
+          # proba kontrolna na trzech znanych jednostkach: czy strona zawiera nazwe parafii
+          for u in [17489609, 17536732, 17536861]:
+              u, t = tekst(u)
+              log("kontrola", u, "BRAK STRONY" if t is None else t[:700])
+              if t and WZOR.search(t):
+                  zapisz(u, t)
+          save("wyniki/jednostki.jsonl")
+
+          zakres = list(range(17489560, 17489661)) + list(range(17536000, 17537501))
+          ile = trafienia = bledy = 0
+          with ThreadPoolExecutor(3) as pool:
+              for i in range(0, len(zakres), 60):
+                  if late():
+                      log("koniec czasu przy", zakres[i])
+                      break
+                  for unit, t in pool.map(tekst, zakres[i:i+60]):
+                      ile += 1
+                      if t is None:
+                          bledy += 1
+                          open("wyniki/nieodczytane.txt", "a").write(f"{unit}\n")
+                      elif WZOR.search(t):
+                          trafienia += 1
+                          zapisz(unit, t)
+                          log("TRAFIENIE", unit)
+                  log("sprawdzone", ile, "z", len(zakres), "trafienia", trafienia, "bledy", bledy)
+                  save("wyniki/jednostki.jsonl", "wyniki/nieodczytane.txt")
+
+          # strona ze skanem zgonu 1906 (metryki) - zapisuje, zeby poznac jej budowe
+          try:
+              r = s.get("https://metryki.genealodzy.pl/id2017-sy5505-kt06", timeout=40)
+              open("wyniki/metryki_kolaki.html", "wb").write(r.content)
+              log("metryki", r.status_code, len(r.content))
+          except Exception as e:
+              log("metryki BLAD", repr(e)[:200])
+          log("KONIEC")
+          save("wyniki/metryki_kolaki.html")
+          PY
+          python -u /tmp/k.py jednostki
