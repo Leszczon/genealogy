@@ -347,3 +347,8 @@
 [ 2869s] 17536785 OK 218 86 kB
 [ 2871s] 17536785 koniec, skanow: 218
 [    0s] start wskazane 17489612,17489613,17536785,17536780
+[    3s] 17489612 tytul: Jednostka - Szukaj w Archiwach
+[    4s] 17489612 OK 1 269 kB
+[   17s] 17489612 OK 2 1758 kB
+[   18s] 17489612 OK 3 246 kB
+[   25s] 17489612 OK 4 2091 kB
