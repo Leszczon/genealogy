@@ -17,7 +17,7 @@ jobs:
 
           BASE = "https://www.szukajwarchiwach.gov.pl"
           START = BASE + "/jednostka/-/jednostka/17536861"
-          FIRST, LAST = 74, 121
+          FIRST, LAST = 50, 73
           s = requests.Session()
           s.headers["User-Agent"] = "Mozilla/5.0"
 
