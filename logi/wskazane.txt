@@ -503,3 +503,8 @@
 [ 1561s] 17536780 51 blad ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))
 [ 1588s] 17536780 OK 51 1923 kB
 [ 1622s] 17536780 OK 52 1896 kB
+[ 1630s] 17536780 53 zla odpowiedz, kod 502
+[ 1663s] 17536780 OK 53 1904 kB
+[ 1688s] 17536780 OK 54 1913 kB
+[ 1723s] 17536780 OK 55 1912 kB
+[ 1753s] 17536780 OK 56 1850 kB
