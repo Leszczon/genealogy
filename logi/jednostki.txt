@@ -94,3 +94,4 @@
 [  188s] TRAFIENIE 17536789
 [  189s] sprawdzone 900 z 1602 trafienia 76 bledy 0
 [  206s] sprawdzone 960 z 1602 trafienia 76 bledy 0
+[  217s] sprawdzone 1020 z 1602 trafienia 76 bledy 0
