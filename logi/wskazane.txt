@@ -497,3 +497,9 @@
 [ 1473s] 17536780 OK 46 1939 kB
 [ 1492s] 17536780 OK 47 1942 kB
 [ 1498s] 17536780 OK 48 1848 kB
+[ 1508s] 17536780 OK 49 1796 kB
+[ 1508s] 17536780 50 blad ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))
+[ 1561s] 17536780 OK 50 1995 kB
+[ 1561s] 17536780 51 blad ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))
+[ 1588s] 17536780 OK 51 1923 kB
+[ 1622s] 17536780 OK 52 1896 kB
