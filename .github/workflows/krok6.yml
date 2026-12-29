@@ -1,0 +1,133 @@
+name: Krok 6 - pobierz wskazane
+on:
+  workflow_dispatch:
+    inputs:
+      jednostki:
+        description: "Numery jednostek (podane przez Claude)"
+        required: true
+permissions:
+  contents: write
+jobs:
+  wskazane:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests beautifulsoup4
+      - run: |
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          cat > /tmp/k.py <<'PY'
+          import os, sys, json, time, subprocess, requests
+          from urllib.parse import urljoin
+          from bs4 import BeautifulSoup
+
+          MODE = sys.argv[1]
+          LOG = f"logi/{MODE}.txt"
+          START = time.time()
+          LIMIT = 75 * 60                         # po tym czasie konczymy sami
+          s = requests.Session()
+          s.headers["User-Agent"] = "Mozilla/5.0"
+          os.makedirs("logi", exist_ok=True)
+          os.makedirs("wyniki", exist_ok=True)
+
+          def log(*a):
+              line = f"[{int(time.time()-START):5}s] " + " ".join(map(str, a))
+              print(line, flush=True)
+              open(LOG, "a", encoding="utf-8").write(line + "\n")
+
+          def git(*a):
+              r = subprocess.run(["git", *a], capture_output=True, text=True, timeout=180)
+              if r.returncode:
+                  print("git", a, r.stdout, r.stderr, flush=True)
+              return r.returncode == 0
+
+          def save(*paths):
+              git("add", LOG, *[p for p in paths if os.path.exists(p)])
+              git("commit", "-q", "-m", MODE)
+              for n in range(5):
+                  if git("pull", "-q", "--rebase", "--autostash") and git("push", "-q"):
+                      return
+                  time.sleep(5)
+              log("UWAGA: nie udalo sie wyslac do repozytorium")
+
+          def late():
+              return time.time() - START > LIMIT
+
+          def skany():
+              base = "https://www.szukajwarchiwach.gov.pl"
+              # np. "17536732:25-35, 17489609"
+              for wpis in os.environ["JEDNOSTKI"].replace(" ", "").split(","):
+                  unit, _, zakres = wpis.partition(":")
+                  if not unit.isdigit():
+                      continue
+                  a, _, b = zakres.partition("-")
+                  od = int(a) if a else 1
+                  do = int(b) if b else (od if a else 400)
+                  os.makedirs(f"skany/{unit}", exist_ok=True)
+                  url, seen, no = f"{base}/jednostka/-/jednostka/{unit}", set(), 0
+                  while url and url not in seen and no < do and not late():
+                      seen.add(url)
+                      soup = None
+                      for n in range(8):
+                          try:
+                              r = s.get(url, timeout=45)
+                              x = BeautifulSoup(r.content, "html.parser")
+                              if x.select("div.jednostka-skan a.load-photo-slider"):
+                                  soup = x
+                                  break
+                              log(unit, "brak listy skanow, proba", n+1, "kod", r.status_code)
+                          except Exception as e:
+                              log(unit, "blad strony", repr(e)[:150])
+                          time.sleep(8)
+                          if late():
+                              break
+                      if soup is None:
+                          log(unit, "rezygnuje ze strony listy")
+                          save()
+                          break
+                      if no == 0:
+                          log(unit, "tytul:", soup.title.get_text(strip=True) if soup.title else "")
+                      batch = []
+                      for a in soup.select("div.jednostka-skan a.load-photo-slider"):
+                          no += 1
+                          if no > do:
+                              break
+                          if no < od and no != 1:     # skan 1 = metryczka ksiegi
+                              continue
+                          out = f"skany/{unit}/skan_{no:03}.jpg"
+                          if os.path.exists(out):
+                              continue
+                          for n in range(6):
+                              try:
+                                  r = s.get(f"{base}/o/pliki-api/pliki/pobierzplikjpeg/{a.get('data-plikid')}", timeout=60)
+                                  c = r.content
+                                  if c[:2] == b"\xff\xd8" and c.rstrip(b"\0")[-2:] == b"\xff\xd9":
+                                      open(out, "wb").write(c)
+                                      batch.append(out)
+                                      log(unit, "OK", no, len(c)//1024, "kB")
+                                      break
+                                  log(unit, no, "zla odpowiedz, kod", r.status_code)
+                              except Exception as e:
+                                  log(unit, no, "blad", repr(e)[:150])
+                              time.sleep(4)
+                          if len(batch) >= 4:
+                              save(*batch); batch = []
+                          if late():
+                              break
+                      save(*batch)
+                      icon = soup.select_one("ul.pagination li a span.icon-caret-right")
+                      href = icon.parent.get("href") if icon else None
+                      url = urljoin(base, href) if href and href.startswith(("http", "/")) else None
+                  log(unit, "koniec, skanow:", no)
+                  save()
+
+          log("start", MODE, os.environ["JEDNOSTKI"])
+          save()
+          skany()
+          log("KONIEC")
+          save()
+          PY
+          python -u /tmp/k.py wskazane
+        env:
+          JEDNOSTKI: ${{ inputs.jednostki }}
