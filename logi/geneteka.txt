@@ -19,3 +19,4 @@
 [   56s] B_07mz_Bando 141/141
 [   60s] S_07mz_Bando 50/79
 [   62s] S_07mz_Bando 79/79
+[   65s] KONIEC
