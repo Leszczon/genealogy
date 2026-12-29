@@ -1,1 +1,7 @@
 [    0s] start skany
+[    3s] 17536732 tytul: Jednostka - Szukaj w Archiwach
+[    4s] 17536732 OK 1 55 kB
+[   27s] 17536732 OK 2 2639 kB
+[   46s] 17536732 OK 3 1898 kB
+[   46s] 17536732 4 blad ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))
+[   70s] 17536732 OK 4 2059 kB
