@@ -10,3 +10,5 @@
 [   27s] D_Franciszka 250/303
 [   30s] D_Franciszka 300/303
 [   32s] D_Franciszka 303/303
+[   36s] D_Wladyslaw 50/52
+[   39s] D_Wladyslaw 52/52
