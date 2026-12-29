@@ -13,3 +13,4 @@
 [   36s] D_Wladyslaw 50/52
 [   39s] D_Wladyslaw 52/52
 [   44s] B_Konczyk_Fr 22/22
+[   47s] S_Konczyk_Fr 18/18
