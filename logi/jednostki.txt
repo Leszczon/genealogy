@@ -80,3 +80,4 @@
 [  124s] sprawdzone 660 z 1602 trafienia 65 bledy 0
 [  141s] sprawdzone 720 z 1602 trafienia 65 bledy 0
 [  158s] sprawdzone 780 z 1602 trafienia 65 bledy 0
+[  174s] sprawdzone 840 z 1602 trafienia 65 bledy 0
