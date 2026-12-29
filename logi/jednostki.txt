@@ -63,3 +63,4 @@
 [   15s] TRAFIENIE 17489631
 [   15s] TRAFIENIE 17489632
 [   22s] sprawdzone 120 z 1602 trafienia 59 bledy 0
+[   34s] sprawdzone 180 z 1602 trafienia 59 bledy 0
