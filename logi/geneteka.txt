@@ -17,3 +17,5 @@
 [   51s] B_07mz_Bando 50/141
 [   54s] B_07mz_Bando 100/141
 [   56s] B_07mz_Bando 141/141
+[   60s] S_07mz_Bando 50/79
+[   62s] S_07mz_Bando 79/79
