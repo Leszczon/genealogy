@@ -77,3 +77,4 @@
 [   87s] sprawdzone 480 z 1602 trafienia 65 bledy 0
 [   99s] sprawdzone 540 z 1602 trafienia 65 bledy 0
 [  111s] sprawdzone 600 z 1602 trafienia 65 bledy 0
+[  124s] sprawdzone 660 z 1602 trafienia 65 bledy 0
