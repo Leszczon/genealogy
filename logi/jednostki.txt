@@ -149,3 +149,4 @@
 [  294s] TRAFIENIE 17537345
 [  294s] TRAFIENIE 17537346
 [  302s] sprawdzone 1500 z 1602 trafienia 122 bledy 0
+[  312s] sprawdzone 1560 z 1602 trafienia 122 bledy 0
