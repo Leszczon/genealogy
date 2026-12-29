@@ -50,3 +50,4 @@
 [  383s] 17489610 OK 47 1828 kB
 [  383s] 17489610 48 blad ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))
 [  390s] 17489610 OK 48 141 kB
+[  393s] 17489610 koniec, skanow: 48
