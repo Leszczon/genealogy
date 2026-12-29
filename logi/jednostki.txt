@@ -73,3 +73,4 @@
 [   63s] TRAFIENIE 17536246
 [   63s] TRAFIENIE 17536247
 [   64s] sprawdzone 360 z 1602 trafienia 65 bledy 0
+[   75s] sprawdzone 420 z 1602 trafienia 65 bledy 0
