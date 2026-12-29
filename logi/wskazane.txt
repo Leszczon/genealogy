@@ -1,1 +1,6 @@
 [    0s] start wskazane 17489610,17489611,17536785,17536780
+[    4s] 17489610 tytul: Jednostka - Szukaj w Archiwach
+[    5s] 17489610 OK 1 266 kB
+[   13s] 17489610 OK 2 2012 kB
+[   16s] 17489610 OK 3 246 kB
+[   22s] 17489610 OK 4 2110 kB
