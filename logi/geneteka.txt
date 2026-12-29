@@ -2,3 +2,4 @@
 [    2s] D_Bando 17/17
 [    6s] D_Wittig 7/7
 [   10s] S_Wladyslaw 35/35
+[   14s] S_Janina 15/15
