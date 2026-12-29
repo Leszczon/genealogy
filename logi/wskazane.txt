@@ -248,3 +248,8 @@
 [ 2013s] 17536785 OK 135 1829 kB
 [ 2013s] 17536785 136 blad ConnectionError(ProtocolError('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')))
 [ 2023s] 17536785 OK 136 1837 kB
+[ 2026s] 17536785 137 zla odpowiedz, kod 500
+[ 2038s] 17536785 OK 137 1868 kB
+[ 2045s] 17536785 OK 138 1839 kB
+[ 2053s] 17536785 OK 139 1913 kB
+[ 2058s] 17536785 OK 140 1949 kB
