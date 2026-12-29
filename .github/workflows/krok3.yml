@@ -1,0 +1,118 @@
+name: Krok 3 - Bialystok, Kuczyn, Geneteka
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  pobierz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests beautifulsoup4
+      - run: |
+          cat > p.py <<'PY'
+          import os, sys, time, requests
+          from urllib.parse import urljoin
+          from bs4 import BeautifulSoup
+
+          BASE = "https://www.szukajwarchiwach.gov.pl"
+          # Bialystok ewang. 1899 (Johann Bando) oraz Kuczyn 1917 (slub Janiny)
+          UNITS = ["17489609", "17536732"]
+          MAX = 250
+          s = requests.Session()
+          s.headers["User-Agent"] = "Mozilla/5.0"
+
+          def page(url):
+              for n in range(15):
+                  try:
+                      r = s.get(url, timeout=60)
+                      soup = BeautifulSoup(r.content, "html.parser")
+                      if soup.select("div.jednostka-skan a.load-photo-slider"):
+                          return soup
+                      print("brak listy skanow, proba", n + 1, r.status_code)
+                  except Exception as e:
+                      print("blad strony:", e)
+                  time.sleep(10)
+              return None
+
+          bad = []
+          for unit in UNITS:
+              ids, url, seen = [], BASE + "/jednostka/-/jednostka/" + unit, set()
+              while url and url not in seen and len(ids) < MAX:
+                  seen.add(url)
+                  soup = page(url)
+                  if soup is None:
+                      bad.append((unit, "strona"))
+                      break
+                  ids += [a.get("data-plikid") for a in soup.select("div.jednostka-skan a.load-photo-slider")]
+                  icon = soup.select_one("ul.pagination li a span.icon-caret-right")
+                  href = icon.parent.get("href") if icon else None
+                  url = urljoin(BASE, href) if href and href.startswith(("http", "/")) else None
+              print(unit, "znalezione skany:", len(ids))
+              os.makedirs("skany/" + unit, exist_ok=True)
+              for no, pid in enumerate(ids[:MAX], 1):
+                  for n in range(8):
+                      try:
+                          r = s.get(f"{BASE}/o/pliki-api/pliki/pobierzplikjpeg/{pid}", timeout=120)
+                          if r.content[:2] == b"\xff\xd8" and r.content.rstrip(b"\0")[-2:] == b"\xff\xd9":
+                              open(f"skany/{unit}/skan_{no:03}.jpg", "wb").write(r.content)
+                              print("OK", unit, no)
+                              break
+                      except Exception as e:
+                          print(no, e)
+                      time.sleep(5)
+                  else:
+                      bad.append((unit, no))
+                  time.sleep(1)
+          print("nieudane:", bad)
+          if bad:
+              sys.exit(1)
+          PY
+          python p.py
+      - if: always()
+        run: |
+          cat > g.py <<'PY'
+          import os, json, time, requests
+          BASE = "https://geneteka.genealodzy.pl/"
+          Q = [("S","Leszczyński",""), ("B","Leszczyński",""), ("D","Leszczyński",""),
+               ("S","Kończyk",""), ("B","Kończyk",""), ("D","Kończyk",""),
+               ("D","Bando",""), ("D","Wittig","")]
+          os.makedirs("wyniki", exist_ok=True)
+          s = requests.Session()
+          s.headers["User-Agent"] = "Mozilla/5.0"
+          for bdm, a, b in Q:
+              p = {"op":"gt","lang":"pol","bdm":bdm,"w":"10pl","rid":"B",
+                   "search_lastname":a,"search_name":"",
+                   "search_lastname2":b,"search_name2":"",
+                   "from_date":"","to_date":""}
+              rows, start = [], 0
+              try:
+                  page = s.get(BASE + "index.php", params=p, timeout=60)
+                  while True:
+                      api = dict(p, draw=1, start=start, length=500,
+                                 sEcho=1, iDisplayStart=start, iDisplayLength=500)
+                      j = s.get(BASE + "api/getAct.php", params=api, timeout=60,
+                                headers={"X-Requested-With":"XMLHttpRequest",
+                                         "Referer":page.url}).json()
+                      rows += j["data"]
+                      start += len(j["data"])
+                      if not j["data"] or start >= int(j["recordsTotal"]):
+                          break
+                      time.sleep(2)
+                  j["data"] = rows
+                  json.dump(j, open(f"wyniki/{bdm}_10pl_{a}_.json", "w", encoding="utf-8"), ensure_ascii=False)
+                  print(bdm, a, len(rows))
+              except Exception as e:
+                  print(bdm, a, e)
+              time.sleep(3)
+          PY
+          python g.py
+      - if: always()
+        run: |
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add wyniki
+          if [ -d skany ]; then git add skany; fi
+          git commit -m krok3
+          git pull --rebase
+          git push
